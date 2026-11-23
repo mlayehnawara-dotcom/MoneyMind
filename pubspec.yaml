@@ -1,0 +1,51 @@
+﻿name: moneymind
+description: MoneyMind — Gestion financière intelligente, privée et hors ligne.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.13.7
+  flutter: '>=3.47.8'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.1.4
+  drift: ^2.35.4
+  drift_flutter: ^0.3.1
+  flutter_secure_storage: ^11.2.0
+  fl_chart: ^1.3.1
+  flutter_local_notifications: ^19.5.0
+  image_picker: ^1.2.4
+  google_mlkit_text_recognition: ^1.0.3
+  intl: ^0.20.2
+  local_auth: ^3.0.2
+  cryptography: ^2.9.0
+  file_picker: ^13.4.1
+  path_provider: ^2.1.6
+  uuid: ^4.5.3
+  timezone: ^0.10.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: MoneyMindSans
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Roboto-Black.ttf
+          weight: 900

@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {"name":"MoneyMind · Debug","request":"launch","type":"dart"},
+    {"name":"MoneyMind · Profile","request":"launch","type":"dart","flutterMode":"profile"}
+  ]
+}
