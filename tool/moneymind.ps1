@@ -1,7 +1,8 @@
 param(
-    [ValidateSet('check', 'screenshots', 'demo', 'integration', 'run', 'repair')]
+    [ValidateSet('check', 'screenshots', 'demo', 'integration', 'run', 'repair', 'status')]
     [string]$Action = 'check',
-    [string]$Device = ''
+    [string]$Device = '',
+    [switch]$StopRunning
 )
 
 $ErrorActionPreference = 'Stop'
@@ -9,6 +10,75 @@ $taskRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $taskLockPath = Join-Path $taskRoot '.moneymind-command.lock'
 $taskLock = $null
 $taskLocationPushed = $false
+$taskScriptExit = 0
+
+function Get-MoneyFlutterSession {
+    $taskProcesses = @(Get-CimInstance Win32_Process)
+    $taskById = @{}
+    foreach ($taskProcess in $taskProcesses) { $taskById[[int]$taskProcess.ProcessId] = $taskProcess }
+    $taskAnchors = @($taskProcesses | Where-Object {
+        ($_.CommandLine -like "*$taskRoot\*" -or $_.CommandLine -like "*$($taskRoot.Replace('\', '/'))/*") -and (
+            ($_.Name -in @('dart.exe', 'dartvm.exe', 'dartaotruntime.exe') -and
+                ($_.CommandLine -like '*frontend_server_aot*' -or $_.CommandLine -like '*hooks_runner*')) -or
+            $_.Name -eq 'flutter_tester.exe' -or
+            ($_.Name -eq 'java.exe' -and $_.CommandLine -like '*GradleWrapperMain*')
+        )
+    })
+    $taskSeen = @{}
+    foreach ($taskAnchor in $taskAnchors) {
+        $taskOwner = $taskAnchor
+        $taskAncestor = $taskAnchor
+        # Associate a compiler with its owning Flutter command. An interactive
+        # app retains its compiler even when no build is currently running.
+        for ($taskDepth = 0; $taskDepth -lt 16; $taskDepth++) {
+            $taskParent = $taskById[[int]$taskAncestor.ParentProcessId]
+            if ($null -eq $taskParent -or $taskParent.CreationDate -gt $taskAncestor.CreationDate) { break }
+            # A reused Gradle daemon may have been started by another project.
+            # Its historical parent does not own the current Flutter build.
+            if ($taskParent.CommandLine -match 'GradleDaemon|KotlinCompileDaemon') { break }
+            if ($taskParent.Name -in @('dart.exe', 'dartvm.exe') -and $taskParent.CommandLine -like '*flutter_tools.snapshot*') {
+                $taskOwner = $taskParent
+            }
+            if ($taskParent.Name -notin @('dart.exe', 'dartvm.exe', 'dartaotruntime.exe', 'java.exe', 'cmd.exe', 'flutter_tester.exe')) { break }
+            $taskAncestor = $taskParent
+        }
+        $taskOwnerId = [int]$taskOwner.ProcessId
+        if (-not $taskSeen.ContainsKey($taskOwnerId)) {
+            $taskSeen[$taskOwnerId] = $true
+            $taskKind = 'compilateur'
+            if ($taskOwner.CommandLine -match '\b(run|test|build|assemble|clean)\b') { $taskKind = $Matches[1] }
+            [PSCustomObject]@{ Id=$taskOwnerId; Created=$taskOwner.CreationDate; Kind=$taskKind; Command=$taskOwner.CommandLine }
+        }
+    }
+}
+
+function Stop-MoneyFlutterSession {
+    param([object[]]$Sessions)
+    foreach ($taskSession in $Sessions) {
+        # Take a fresh snapshot and check identity to avoid stopping a recycled PID.
+        $taskProcesses = @(Get-CimInstance Win32_Process)
+        $taskOwner = $taskProcesses | Where-Object { $_.ProcessId -eq $taskSession.Id } | Select-Object -First 1
+        if ($null -eq $taskOwner -or $taskOwner.CreationDate -ne $taskSession.Created -or $taskOwner.CommandLine -ne $taskSession.Command) { continue }
+        $taskIds = @([int]$taskOwner.ProcessId)
+        $taskChildren = @()
+        do {
+            $taskNew = @($taskProcesses | Where-Object {
+                $_.ParentProcessId -in $taskIds -and $_.ProcessId -notin $taskIds -and
+                $_.CommandLine -notmatch 'GradleDaemon|KotlinCompileDaemon'
+            } | Select-Object -ExpandProperty ProcessId)
+            $taskChildren = $taskNew + $taskChildren
+            $taskIds += $taskNew
+        } while ($taskNew.Count -gt 0)
+        Write-Host "Arret de la session Flutter MoneyMind (PID $($taskSession.Id))."
+        foreach ($taskId in ($taskChildren + @([int]$taskOwner.ProcessId))) {
+            $taskOriginal = $taskProcesses | Where-Object { $_.ProcessId -eq $taskId } | Select-Object -First 1
+            $taskCurrent = Get-CimInstance Win32_Process -Filter "ProcessId=$taskId" -ErrorAction SilentlyContinue
+            if ($null -ne $taskCurrent -and $taskCurrent.CreationDate -eq $taskOriginal.CreationDate -and $taskCurrent.CommandLine -eq $taskOriginal.CommandLine) {
+                Stop-Process -Id $taskId -ErrorAction SilentlyContinue
+            }
+        }
+    }
+}
 
 function Invoke-MoneyFlutter {
     param([string[]]$FlutterArguments)
@@ -27,27 +97,47 @@ function Invoke-MoneyFlutter {
 }
 
 try {
-    try {
-        $taskLock = [IO.File]::Open($taskLockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
-    } catch {
-        throw 'Une commande MoneyMind est deja active. Attendez sa fin ou arretez-la avec Ctrl+C.'
+    if ($Action -eq 'status') {
+        $taskBusy = @(Get-MoneyFlutterSession)
+        if ($taskBusy.Count -eq 0) { Write-Host 'Aucune session Flutter MoneyMind active.' }
+        foreach ($taskSession in $taskBusy) { Write-Host "PID $($taskSession.Id) : Flutter $($taskSession.Kind)" }
+        exit 0
+    }
+    # Stop a command's Flutter child first; its launcher can then release the
+    # lock in finally. This also works when a previous launcher started the app.
+    if ($StopRunning) { Stop-MoneyFlutterSession -Sessions @(Get-MoneyFlutterSession) }
+    $taskLockWait = [Diagnostics.Stopwatch]::StartNew()
+    while ($null -eq $taskLock) {
+        try {
+            $taskLock = [IO.File]::Open($taskLockPath, [IO.FileMode]::OpenOrCreate, [IO.FileAccess]::ReadWrite, [IO.FileShare]::None)
+        } catch {
+            if (-not $StopRunning -or $taskLockWait.Elapsed.TotalSeconds -ge 10) {
+                throw 'Une commande MoneyMind est deja active. Attendez sa fin, utilisez Ctrl+C, ou relancez avec -StopRunning.'
+            }
+            Start-Sleep -Milliseconds 250
+        }
     }
     Push-Location $taskRoot
     $taskLocationPushed = $true
     $script:taskFlutter = (Get-Command flutter -ErrorAction Stop).Source
 
-    # Commands started directly or from F5 do not take our lock. Detect their
-    # project-specific compiler/Gradle child before touching shared build files.
-    $taskBusy = @(Get-CimInstance Win32_Process | Where-Object {
-        ($_.CommandLine -like "*$taskRoot\*" -or $_.CommandLine -like "*$($taskRoot.Replace('\', '/'))/*") -and (
-            ($_.Name -in @('dart.exe', 'dartvm.exe', 'dartaotruntime.exe') -and
-                ($_.CommandLine -like '*frontend_server_aot*' -or $_.CommandLine -like '*hooks_runner*')) -or
-            $_.Name -eq 'flutter_tester.exe' -or
-            ($_.Name -eq 'java.exe' -and $_.CommandLine -like '*GradleWrapperMain*')
-        )
-    })
+    $taskBusy = @(Get-MoneyFlutterSession)
+    if ($StopRunning -and $taskBusy.Count -gt 0) {
+        Stop-MoneyFlutterSession -Sessions $taskBusy
+    }
+    # A finished test can leave its compiler alive briefly. Let it exit before
+    # rejecting the next command rather than reporting an immediate false alarm.
+    $taskWait = [Diagnostics.Stopwatch]::StartNew()
+    $taskReportedWait = $false
+    do {
+        $taskBusy = @(Get-MoneyFlutterSession)
+        if ($taskBusy.Count -eq 0) { break }
+        if (-not $taskReportedWait) { Write-Host 'Attente de la fermeture de la session Flutter precedente (10 s maximum)...'; $taskReportedWait = $true }
+        Start-Sleep -Milliseconds 500
+    } while ($taskWait.Elapsed.TotalSeconds -lt 10)
     if ($taskBusy.Count -gt 0) {
-        throw 'Une compilation MoneyMind est active. Arretez flutter run (Ctrl+C) ou le debogage VS Code (Maj+F5), puis relancez.'
+        $taskBusyIds = ($taskBusy | ForEach-Object { $_.Id }) -join ', '
+        throw "Session Flutter MoneyMind encore active (PID $taskBusyIds). Arretez-la avec Ctrl+C / Maj+F5, ou relancez : .\tool\moneymind.ps1 $Action -StopRunning"
     }
 
     $taskDll = Join-Path $taskRoot 'build/native_assets/windows/sqlite3.dll'
@@ -100,7 +190,11 @@ try {
             }
         }
     }
+} catch {
+    $taskScriptExit = 1
+    [Console]::Error.WriteLine('MoneyMind : ' + $_.Exception.Message)
 } finally {
     if ($taskLocationPushed) { Pop-Location }
     if ($null -ne $taskLock) { $taskLock.Dispose() }
 }
+exit $taskScriptExit

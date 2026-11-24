@@ -116,7 +116,24 @@ Copier uniquement les lignes des blocs de commandes. Les préfixes `PS C:\...>` 
 
 Ne pas lancer les tests, `flutter clean` et une compilation Android simultanément dans le même projet. Ils partagent `build/` : une DLL peut être encore utilisée et des ressources peuvent disparaître pendant la compression Android. Arrêter `flutter run` avec **Ctrl+C** ou la session de débogage VS Code avec **Maj+F5** avant de lancer une vérification.
 
-Le lanceur Windows utilise un verrou pour les commandes lancées avec lui, attend brièvement la libération de SQLite et refuse de démarrer si un compilateur MoneyMind est déjà actif. Il ne termine aucun processus et ne modifie aucun droit Windows. Il ne peut pas empêcher une commande Flutter brute ou F5 démarrée après lui : conserver une seule opération à la fois.
+Le lanceur Windows utilise un verrou pour les commandes lancées avec lui, attend brièvement la libération de SQLite et jusqu’à 10 secondes pour la fermeture d’une session Flutter précédente. Une application en débogage conserve son compilateur : la session reste donc détectée même lorsqu’elle attend une interaction. Le lanceur affiche les PID concernés et un message court, sans trace PowerShell complète.
+
+Pour identifier la session puis autoriser son arrêt avant les tests :
+
+```powershell
+.\tool\moneymind.ps1 status
+.\tool\moneymind.ps1 check -StopRunning
+```
+
+L’option `-StopRunning` arrête explicitement les commandes Flutter rattachées au projet et leurs processus enfants. Leur identité est revérifiée avant l’arrêt ; les daemons Gradle/Kotlin partagés sont conservés. Cette option n’efface aucune base et ne change aucun droit Windows. Sans cette option, le lanceur laisse la session active en place et retourne le code 1. `status` reste disponible même lorsqu’une autre commande du lanceur est active.
+
+Pour les captures, la même option est disponible :
+
+```powershell
+.\tool\moneymind.ps1 screenshots -StopRunning
+```
+
+Le lanceur ne peut pas empêcher une commande Flutter brute ou F5 démarrée ensuite dans un autre terminal : conserver une seule opération à la fois.
 
 Générer la démo :
 

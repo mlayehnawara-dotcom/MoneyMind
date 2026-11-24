@@ -123,6 +123,16 @@ Sous Windows, arrêtez `flutter run` avec **Ctrl+C** ou le débogage VS Code ave
 
 Pour Android, démarrez un émulateur ou connectez un téléphone puis utilisez `.\tool\moneymind.ps1 integration` ou `.\tool\moneymind.ps1 run`. Le lanceur sélectionne l’unique appareil Android connecté. En cas de DLL verrouillée ou de ressources de build incomplètes, voir le [dépannage Windows](docs/INSTALLATION.md#dépannage-powershell-dll-et-ressources-android).
 
+Si une session Flutter reste ouverte, `status` indique son PID. Le lanceur attend 10 secondes pour laisser finir les processus transitoires. Pour interrompre explicitement les sessions Flutter de ce projet avant de vérifier ou de capturer :
+
+```powershell
+.\tool\moneymind.ps1 status
+.\tool\moneymind.ps1 check -StopRunning
+.\tool\moneymind.ps1 screenshots -StopRunning
+```
+
+`-StopRunning` ferme les sessions de développement concernées. Il ne faut pas relancer `flutter run` ou F5 pendant les vérifications. Les erreurs de session active indiquent les PID et une commande de reprise, avec un code de retour 1 et un message court.
+
 ## Démonstration universitaire
 
 Le mode démo est facultatif et porte un bandeau permanent. Le générateur charge six mois complets et le mois actif, avec revenus, dépenses, budgets, objectif et rappel. Un export prêt à importer est fourni dans [demo/moneymind-demo.json](demo/moneymind-demo.json).

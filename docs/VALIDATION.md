@@ -63,7 +63,13 @@ Les essais de l’utilisateur ont révélé des erreurs PowerShell après collag
 
 L’intégration utilise une base temporaire isolée. L’APK principal a ensuite été réinstallé pour remplacer l’application de test, sans effacement des données. La [capture Android réelle](screenshots/onboarding-android.png) vérifie l’affichage initial. Le cache facultatif `android/.local-maven/` est ignoré par Git ; aucun JAR moteur ou APK n’est publié dans les sources.
 
-Le lanceur `tool/moneymind.ps1` propose `check`, `screenshots`, `demo`, `repair`, `integration` et `run`. Il sérialise ses propres commandes, détecte les compilateurs du projet déjà actifs et vérifie la disponibilité de la DLL SQLite. Il ne peut pas empêcher une commande Flutter brute ou F5 démarrée ensuite ; les commandes doivent rester séquentielles.
+Le lanceur `tool/moneymind.ps1` propose `check`, `screenshots`, `demo`, `repair`, `integration`, `run` et `status`. Il sérialise ses propres commandes, détecte les compilateurs du projet déjà actifs et vérifie la disponibilité de la DLL SQLite. Il attend 10 secondes pour les processus en cours de fermeture ; `-StopRunning` permet d’interrompre explicitement les sessions Flutter rattachées au projet. Les daemons Gradle/Kotlin sont exclus de l’arrêt. Il ne peut pas empêcher une commande Flutter brute ou F5 démarrée ensuite ; les commandes doivent rester séquentielles.
+
+### Vérification de la reprise après blocage
+
+Un test Flutter a été volontairement démarré avec `--start-paused`. `status` a identifié sa commande parente. Le lancement d’une capture sans option d’arrêt a attendu puis renvoyé le code 1, les PID et une commande de reprise ; aucune trace `CategoryInfo`/`FullyQualifiedErrorId` n’a été produite par le lanceur. Cette interruption contrôlée ne compte pas comme un test fonctionnel réussi.
+
+`check -StopRunning` a ensuite fermé cette session, produit une analyse sans problème et exécuté **54 tests avec succès**. Une nouvelle commande `flutter run` était active lors de la demande suivante : `screenshots -StopRunning` l’a fermée et les **8 tests de widgets ont réussi**, avec régénération des captures. Le daemon Gradle déjà présent a été conservé. Les messages attendus sont écrits en une ligne et le lanceur termine avec le code 1 lorsqu’il refuse une opération.
 
 Une copie GitHub propre, sans fichiers modifiés ou non suivis, avait été clonée par erreur dans `MoneyMind/MoneyMind`. Elle a été préservée hors du projet dans `C:\Users\LENOVO\Desktop\MoneyMind-copie-github-20261124` pour éviter deux projets imbriqués. Aucune source de cette copie n’a été supprimée.
 
