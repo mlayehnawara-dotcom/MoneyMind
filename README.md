@@ -4,21 +4,23 @@
 
 ![Tableau de bord MoneyMind](docs/screenshots/dashboard-desktop.png)
 
-Les captures sont des rendus du véritable arbre Flutter, produits par les tests de widgets avec le mode démo. Elles ne constituent pas une validation sur appareil Android ou iOS.
+Les quatre captures du dashboard, des analyses et du simulateur sont des rendus du véritable arbre Flutter, produits par les tests de widgets avec le mode démo. Une [capture de l’onboarding Android](docs/screenshots/onboarding-android.png) a aussi été prise sur l’émulateur après installation et lancement de l’APK le 24 novembre 2026. Ces vérifications ne constituent pas une validation iOS.
 
 ## Démarrer
 
 Prérequis : **Flutter stable 3.47.8 ou ultérieur compatible, Dart 3.13.7+, JDK 17, Android SDK 36**, VS Code et ses extensions Dart/Flutter. Les versions exactes résolues sont conservées dans `pubspec.lock`.
 
+Depuis un terminal déjà ouvert dans le dossier du projet (comme `C:\Users\LENOVO\Desktop\MoneyMind`) :
+
 ```powershell
-git clone https://github.com/mlayehnawara-dotcom/MoneyMind.git
-cd MoneyMind
 flutter pub get
 flutter analyze
 flutter test
 flutter devices
 flutter run
 ```
+
+Pour récupérer le projet sur un autre poste, exécuter d’abord `git clone https://github.com/mlayehnawara-dotcom/MoneyMind.git`, puis `cd MoneyMind` depuis le dossier parent. Ne pas cloner à nouveau à l’intérieur d’un dossier MoneyMind déjà présent.
 
 Démarrez un émulateur Android ou branchez un téléphone avec le débogage USB activé avant `flutter run`. Si Flutter propose plusieurs appareils, choisissez Android. Pour viser un appareil précis, utilisez son identifiant réel, par exemple `flutter run -d emulator-5554` si cet identifiant apparaît dans `flutter devices`. Ne saisissez pas de chevrons `<` ou `>` dans PowerShell. Au premier lancement, créez un profil vide ou activez explicitement les données de démonstration. Aucun compte cloud, clé API ni service payant n’est nécessaire. Une connexion est nécessaire pour installer les outils, dépendances et composants Android ; le cœur de l’application fonctionne ensuite hors ligne.
 
@@ -110,6 +112,16 @@ flutter test test/widget_test.dart --dart-define=CAPTURE_SCREENSHOTS=true
 ```
 
 Le [rapport de validation](docs/VALIDATION.md) distingue les résultats réellement exécutés, les tentatives de compilation et les vérifications natives restantes. **Aucun build iOS n’est déclaré validé sous Windows.**
+
+Sous Windows, arrêtez `flutter run` avec **Ctrl+C** ou le débogage VS Code avec **Maj+F5** avant les tests. Le lanceur suivant évite le chevauchement des commandes lancées avec lui et détecte les compilations MoneyMind déjà actives :
+
+```powershell
+.\tool\moneymind.ps1 check
+.\tool\moneymind.ps1 screenshots
+.\tool\moneymind.ps1 demo
+```
+
+Pour Android, démarrez un émulateur ou connectez un téléphone puis utilisez `.\tool\moneymind.ps1 integration` ou `.\tool\moneymind.ps1 run`. Le lanceur sélectionne l’unique appareil Android connecté. En cas de DLL verrouillée ou de ressources de build incomplètes, voir le [dépannage Windows](docs/INSTALLATION.md#dépannage-powershell-dll-et-ressources-android).
 
 ## Démonstration universitaire
 

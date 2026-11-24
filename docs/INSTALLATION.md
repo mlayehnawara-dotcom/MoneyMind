@@ -110,6 +110,48 @@ adb install -r build/app/outputs/flutter-apk/app-debug.apk
 
 Les builds release doivent recevoir une clé de signature de distribution personnelle. Ne committer aucun keystore ou mot de passe.
 
+## Dépannage PowerShell, DLL et ressources Android
+
+Copier uniquement les lignes des blocs de commandes. Les préfixes `PS C:\...>` et `>>` sont affichés par PowerShell ; les messages `Flutter failed...`, `for the current user` et `All tests passed!` sont des résultats, pas des commandes. Les recoller dans le terminal produit des erreurs de syntaxe comme `UnexpectedToken`. Si l’invite devient `>>`, appuyer sur **Ctrl+C**, puis saisir une commande propre.
+
+Ne pas lancer les tests, `flutter clean` et une compilation Android simultanément dans le même projet. Ils partagent `build/` : une DLL peut être encore utilisée et des ressources peuvent disparaître pendant la compression Android. Arrêter `flutter run` avec **Ctrl+C** ou la session de débogage VS Code avec **Maj+F5** avant de lancer une vérification.
+
+Le lanceur Windows utilise un verrou pour les commandes lancées avec lui, attend brièvement la libération de SQLite et refuse de démarrer si un compilateur MoneyMind est déjà actif. Il ne termine aucun processus et ne modifie aucun droit Windows. Il ne peut pas empêcher une commande Flutter brute ou F5 démarrée après lui : conserver une seule opération à la fois.
+
+Générer la démo :
+
+```powershell
+.\tool\moneymind.ps1 demo
+```
+
+Vérifier le projet, puis régénérer les captures :
+
+```powershell
+.\tool\moneymind.ps1 check
+.\tool\moneymind.ps1 screenshots
+```
+
+Nettoyer les fichiers générés, restaurer les dépendances et exécuter les tests avec la génération de démo :
+
+```powershell
+.\tool\moneymind.ps1 repair
+```
+
+Tester ou démarrer sur l’unique appareil Android connecté :
+
+```powershell
+.\tool\moneymind.ps1 integration
+.\tool\moneymind.ps1 run
+```
+
+Avec plusieurs appareils Android, ajouter par exemple `-Device emulator-5554`, seulement si cet identifiant apparaît dans `flutter devices`. Si une stratégie PowerShell bloque le script local, utiliser pour cette invocation :
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\tool\moneymind.ps1 demo
+```
+
+Une erreur sur `sqlite3.dll` ne prouve pas un défaut de permissions. Commencer par libérer les processus du projet ; ne pas utiliser un arrêt global de tous les processus Java/Dart. Le message `SDK XML versions up to 3 ... version 4` est un avertissement d’outillage : examiner la première véritable erreur Gradle avant de changer les SDK ou les dépendances.
+
 ## Dépannage réseau et Java
 
 La première compilation télécharge Gradle, AGP et les artefacts Maven/Google. Le wrapper fixe Gradle 9.7.1 (distribution `bin`), avec AGP 9.1.0. En cas de blocage, vérifier l’accès à `services.gradle.org`, `dl.google.com`, `repo.maven.apache.org`, `storage.googleapis.com` et `plugins.gradle.org`, ainsi que le proxy Java de l’établissement. Le succès de `flutter pub get` ne prouve pas que ces dépôts sont accessibles.
@@ -123,6 +165,8 @@ flutter build apk --debug -v
 ```
 
 Une tentative en mode offline échoue si les versions précises d’AGP/Gradle ne sont pas déjà présentes dans le cache. Ne pas remplacer arbitrairement les versions de dépendances pour faire passer un build hors ligne.
+
+Un cache Maven facultatif est prévu dans `android/.local-maven/`, limité aux artefacts `io.flutter` et ignoré par Git. Sur le poste réparé, le moteur x86-64 officiel de Flutter a été récupéré depuis `storage.googleapis.com/download.flutter.io` et son empreinte MD5 comparée au `x-goog-hash` officiel avant utilisation. Ce cache évite de retélécharger ce gros artefact sur ce poste ; les autres ordinateurs utilisent normalement les dépôts Flutter/Google à la première compilation. Ce cache contient des binaires de développement, jamais des données du registre.
 
 ## iOS
 

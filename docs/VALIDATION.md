@@ -16,12 +16,12 @@ Poste : Windows, Flutter 3.47.8 stable, Dart 3.13.7, JDK 17.0.20.1. Date de réf
 | Formulaires de transactions | Ajout, modification de montant/libellé et suppression depuis les vrais écrans, avec vérification SQLite et rafraîchissement : réussis |
 | Captures | Quatre PNG issus du rendu réel des widgets Flutter, sans émulateur ; aucune prétention de capture d’appareil |
 | Persistance | Test d’une base SQLite en fichier temporaire, fermeture, réouverture et lecture : réussi |
-| Build Android par Flutter | Tenté ; téléchargement Gradle bloqué en lecture réseau, interrompu après environ 397 s, aucun APK validé |
+| Build Android par Flutter | Initialement bloqué ; **build et installation du test Android réussis le 24 novembre**, voir la revalidation ci-dessous |
 | Alternative Gradle en cache, offline | Échec : plugin Android `com.android.application:9.1.0` absent du cache |
 | Configuration Gradle en ligne | Les plugins Android ont ensuite été téléchargés et configurés ; une première commande directe a échoué sur des options `-D` scindées par PowerShell, sans produire d’APK |
 | Nouvelle tentative Flutter/Gradle 9.7.1 | Wrapper `bin` en cache utilisé ; nouvelles tentatives de téléchargement d’artefacts HTTPS, fichiers temporaires restant à zéro octet et attente en lecture SSL constatée. Tentative interrompue après environ 3 minutes malgré des délais HTTP de 15 s ; aucun APK produit |
 | Configuration Apple | Descriptions d’autorisations, entitlements Keychain sur les trois configurations et icônes MoneyMind fournis ; XML vérifié, aucune compilation Xcode exécutée |
-| Test d’intégration appareil | Source fournie ; non exécuté, aucun appareil Android connecté ni AVD existant au contrôle initial |
+| Test d’intégration appareil | **1 test réussi le 24 novembre 2026**, sur émulateur Android 17/API 37 x86-64 ; appareil physique non testé |
 | Build iOS | Non exécuté : poste Windows, absence de macOS/Xcode |
 
 Les fichiers `analysis-results.log`, `test-results.log`, `widget-results.log` et `android-*.log`, lorsqu’ils sont présents localement, contiennent les sorties de travail et sont ignorés par Git. L’analyse finale annonce `No issues found!`. La suite finale annonce `00:12 +54: All tests passed!`.
@@ -43,10 +43,33 @@ Le formatage final a vérifié 46 fichiers Dart sans changement. Les icônes iOS
 | 7 — Reçus/notifications | Picker/ML Kit, parseur, revue humaine, alertes natives et récepteurs Android | Parseur testé, code analysé ; validation caméra/OS à faire sur appareil |
 | 8 — Finition/documentation | Français, formats TND/EUR/USD, thèmes, polices, tests, README, UML et guides | Analyse, tests et captures de widgets ; pas de build iOS annoncé |
 
+## Revalidation Windows et Android du 24 novembre 2026
+
+Les essais de l’utilisateur ont révélé des erreurs PowerShell après collage des invites et messages d’erreur, ainsi que des accès concurrents aux fichiers de build. Des commandes `flutter run` du projet étaient encore actives pendant les vérifications ; seules les branches de processus rattachées à MoneyMind ont été arrêtées. Aucun droit Windows ni donnée applicative n’a été réinitialisé.
+
+| Vérification | Résultat réellement observé |
+| --- | --- |
+| Nettoyage | `flutter clean`, puis `flutter pub get` : réussis |
+| Tests + démo + captures | `flutter test test tool/generate_demo_test.dart --dart-define=CAPTURE_SCREENSHOTS=true --reporter expanded` : **55 tests réussis** |
+| Démo isolée | `flutter test tool/generate_demo_test.dart` et lanceur `demo` : réussis à plusieurs reprises |
+| Lanceur `check` | Analyse sans problème et **54 tests réussis** |
+| Exclusion mutuelle | Une seconde commande du lanceur a été refusée pendant l’intégration ; verrou relâché en fin d’exécution |
+| Artefact moteur Flutter | JAR x86-64 de 120 110 430 octets récupéré depuis le dépôt officiel ; MD5 `50c2f6b2ec5358817920460545d0e240` conforme au `x-goog-hash`/ETag HTTPS |
+| APK principal | `gradlew -p android --offline :app:assembleDebug -Ptarget=lib/main.dart -Ptarget-platform=android-x64` : **BUILD SUCCESSFUL**, APK debug x86-64 produit |
+| Compression Android | `:app:compressDebugAssets` a réussi lors de la reconstruction isolée |
+| Installation/lancement | `adb install -r` : **Success** ; `am start -W` : **Status: ok** ; onboarding visible et capture ADB conservée |
+| Intégration Android | Lanceur `integration -Device emulator-5554` : build Flutter réussi en 76,8 s, installation réussie et **1 test réussi** en 10 s |
+| Persistance native | Le test a ajouté une opération via le formulaire, navigué, fermé SQLite, rouvert le fichier et vérifié la description sauvegardée |
+
+L’intégration utilise une base temporaire isolée. L’APK principal a ensuite été réinstallé pour remplacer l’application de test, sans effacement des données. La [capture Android réelle](screenshots/onboarding-android.png) vérifie l’affichage initial. Le cache facultatif `android/.local-maven/` est ignoré par Git ; aucun JAR moteur ou APK n’est publié dans les sources.
+
+Le lanceur `tool/moneymind.ps1` propose `check`, `screenshots`, `demo`, `repair`, `integration` et `run`. Il sérialise ses propres commandes, détecte les compilateurs du projet déjà actifs et vérifie la disponibilité de la DLL SQLite. Il ne peut pas empêcher une commande Flutter brute ou F5 démarrée ensuite ; les commandes doivent rester séquentielles.
+
+Une copie GitHub propre, sans fichiers modifiés ou non suivis, avait été clonée par erreur dans `MoneyMind/MoneyMind`. Elle a été préservée hors du projet dans `C:\Users\LENOVO\Desktop\MoneyMind-copie-github-20261124` pour éviter deux projets imbriqués. Aucune source de cette copie n’a été supprimée.
+
 ## Validation native restante
 
-- Compiler et installer un APK après résolution de l’accès Gradle/Maven/Google.
-- Exécuter `flutter test integration_test/app_test.dart` avec la base de test isolée, en sélectionnant l’appareil Android connecté.
+- Tester sur un téléphone physique, notamment une cible ARM64 ; l’APK x86-64 validé ici concerne l’émulateur.
 - Vérifier caméra, sélection photo, ticket latin lisible, erreur de ticket flou et correction des champs.
 - Vérifier le coffre système, la pause après erreurs, le retour après arrière-plan et le capteur biométrique réel.
 - Vérifier accord/refus de permission de notifications, livraison d’un rappel, redémarrage Android, suppression/modification d’une échéance et désactivation globale.

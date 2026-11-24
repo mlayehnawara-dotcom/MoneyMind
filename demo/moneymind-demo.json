@@ -1,7 +1,7 @@
 {
   "version": 1,
   "unit": "currency/1000",
-  "exported_at": "2026-11-23T22:39:46.400513",
+  "exported_at": "2026-11-24T10:52:07.341204",
   "categories": [
     {
       "id": "food",
@@ -66,7 +66,7 @@
   ],
   "transactions": [
     {
-      "id": "e0e33725-915f-4e1c-a1a9-0c1e65fe9663",
+      "id": "faae80b2-e4b2-4027-8bc7-891bff9fc1c0",
       "amount": 2400000,
       "kind": "income",
       "category_id": "other",
@@ -80,7 +80,7 @@
       "occurrence": null
     },
     {
-      "id": "b3622dbb-1454-4f6b-8fec-0ab46d6c38fb",
+      "id": "c40801dd-0752-47a7-82b5-4d514f136193",
       "amount": 24964,
       "kind": "expense",
       "category_id": "leisure",
@@ -94,7 +94,7 @@
       "occurrence": null
     },
     {
-      "id": "a933dbf8-1db9-4a28-843f-e82fc42d1811",
+      "id": "90e4e758-7837-4783-b232-51a704568a4f",
       "amount": 26426,
       "kind": "expense",
       "category_id": "subscriptions",
@@ -108,7 +108,7 @@
       "occurrence": null
     },
     {
-      "id": "92beebd9-1cb1-4aaa-8557-9c3a2d512e8c",
+      "id": "3fd65c43-9fff-4d23-a9cf-f2a5b50d9966",
       "amount": 27888,
       "kind": "expense",
       "category_id": "other",
@@ -122,7 +122,7 @@
       "occurrence": null
     },
     {
-      "id": "ca4cfe74-d887-4e75-92ac-7d86d0c8fa27",
+      "id": "20428a28-ecdc-4d5f-bdcb-3a5e19933bc5",
       "amount": 29350,
       "kind": "expense",
       "category_id": "food",
@@ -136,7 +136,7 @@
       "occurrence": null
     },
     {
-      "id": "b92b2fcf-7df8-4238-8fdd-76c28435e293",
+      "id": "44d8a161-7866-4c7a-a39b-d6628ef80461",
       "amount": 30812,
       "kind": "expense",
       "category_id": "transport",
@@ -150,7 +150,7 @@
       "occurrence": null
     },
     {
-      "id": "51bcba35-af21-4efc-8265-0a58af892335",
+      "id": "5245069c-2e48-40d1-aa22-9a706c213b88",
       "amount": 32274,
       "kind": "expense",
       "category_id": "shopping",
@@ -164,7 +164,7 @@
       "occurrence": null
     },
     {
-      "id": "d906152f-3a70-40c6-865e-6a9a679e8337",
+      "id": "733df782-d9d5-44e1-b87e-86c483f61eca",
       "amount": 33736,
       "kind": "expense",
       "category_id": "health",
@@ -178,7 +178,7 @@
       "occurrence": null
     },
     {
-      "id": "c5d50246-32c5-4a26-b83e-0db1caf9a867",
+      "id": "6291b75f-8850-474f-8f92-609bfd4d3aa2",
       "amount": 35198,
       "kind": "expense",
       "category_id": "education",
@@ -192,7 +192,7 @@
       "occurrence": null
     },
     {
-      "id": "ab1f2915-8f9a-4b23-87e6-61e5b1396fd2",
+      "id": "d6e31f6e-8c4e-44be-b83b-82a323ca3980",
       "amount": 550000,
       "kind": "expense",
       "category_id": "home",
@@ -206,7 +206,7 @@
       "occurrence": null
     },
     {
-      "id": "2deb5664-e66c-40cf-8549-5145f6fa4ead",
+      "id": "3ad3be40-d988-4738-a0d4-9151b8a1035f",
       "amount": 38122,
       "kind": "expense",
       "category_id": "bills",
@@ -220,7 +220,7 @@
       "occurrence": null
     },
     {
-      "id": "727a3aa9-d92c-48a1-8798-ffd911d09cd8",
+      "id": "1835c842-2fc0-41ca-8cb3-338519b62764",
       "amount": 39584,
       "kind": "expense",
       "category_id": "leisure",
@@ -234,7 +234,7 @@
       "occurrence": null
     },
     {
-      "id": "af0b7c37-01cd-42ea-a351-ee0a2af98ca0",
+      "id": "52a81e8c-c7c9-49fc-9c5a-adb3a25d7bef",
       "amount": 41046,
       "kind": "expense",
       "category_id": "subscriptions",
@@ -248,7 +248,7 @@
       "occurrence": null
     },
     {
-      "id": "ff91a285-4945-4937-bdbf-844307a85860",
+      "id": "879a30c8-6ef2-4108-89ba-182910a603f8",
       "amount": 42508,
       "kind": "expense",
       "category_id": "other",
@@ -262,7 +262,7 @@
       "occurrence": null
     },
     {
-      "id": "beaddd8b-3132-4e41-90ae-1a238a5fc9f6",
+      "id": "3d7b1d02-4b79-4853-b4a2-2390fb640527",
       "amount": 43970,
       "kind": "expense",
       "category_id": "food",
@@ -276,7 +276,7 @@
       "occurrence": null
     },
     {
-      "id": "3abfdd2d-7921-4f94-ab50-924ba0056fed",
+      "id": "258cdef0-86a5-4aee-9b48-118b57fc982b",
       "amount": 2400000,
       "kind": "income",
       "category_id": "other",
@@ -290,7 +290,7 @@
       "occurrence": null
     },
     {
-      "id": "ec42fab3-ae7b-4fb3-a54f-17f8596eefe6",
+      "id": "1efa833f-0078-4134-ad79-485a307e8c46",
       "amount": 24047,
       "kind": "expense",
       "category_id": "bills",
@@ -304,7 +304,7 @@
       "occurrence": null
     },
     {
-      "id": "fca0d464-673a-4027-b9d1-9ecf09c0c2f7",
+      "id": "551f5855-a063-48f2-808f-2000b81be410",
       "amount": 25509,
       "kind": "expense",
       "category_id": "leisure",
@@ -318,7 +318,7 @@
       "occurrence": null
     },
     {
-      "id": "df29f9ad-a803-4e70-b1a2-43f716deb453",
+      "id": "0e8a72ca-08a9-4c33-a165-b6d77af11271",
       "amount": 26971,
       "kind": "expense",
       "category_id": "subscriptions",
@@ -332,7 +332,7 @@
       "occurrence": null
     },
     {
-      "id": "65ac004b-cbc7-4b6f-85b4-a7b8f477060c",
+      "id": "b362b3c5-3a72-4109-94fa-b0d5d74de1a7",
       "amount": 28433,
       "kind": "expense",
       "category_id": "other",
@@ -346,7 +346,7 @@
       "occurrence": null
     },
     {
-      "id": "1e0de4d8-99bd-4bae-8b9f-7568b6fe7605",
+      "id": "9e4626ed-6716-4ebf-bf30-ac018820807e",
       "amount": 29895,
       "kind": "expense",
       "category_id": "food",
@@ -360,7 +360,7 @@
       "occurrence": null
     },
     {
-      "id": "e0d57557-6303-4982-bcf9-a38e94f8dcfa",
+      "id": "cb0b5def-53ce-40d7-863f-f393c33b04b2",
       "amount": 31357,
       "kind": "expense",
       "category_id": "transport",
@@ -374,7 +374,7 @@
       "occurrence": null
     },
     {
-      "id": "10e88a09-79d2-4219-9832-dbfbc8ac7f5e",
+      "id": "ee460617-a0db-4179-8bdc-bcb9890d7430",
       "amount": 32819,
       "kind": "expense",
       "category_id": "shopping",
@@ -388,7 +388,7 @@
       "occurrence": null
     },
     {
-      "id": "5698cd47-8cab-48ef-929e-62e54101bdeb",
+      "id": "b6c1aab6-9a2d-49c8-a302-21a4fa2a4161",
       "amount": 34281,
       "kind": "expense",
       "category_id": "health",
@@ -402,7 +402,7 @@
       "occurrence": null
     },
     {
-      "id": "2b22c5f5-9818-4986-9ea7-902c7117bb9b",
+      "id": "4074daa9-4729-40a9-8d4b-855fbb5102e8",
       "amount": 35743,
       "kind": "expense",
       "category_id": "education",
@@ -416,7 +416,7 @@
       "occurrence": null
     },
     {
-      "id": "d7411563-95e1-454d-a7e6-3a7a68c2c11d",
+      "id": "5cd7fceb-da1d-4fc2-9b0a-9e671403fe0e",
       "amount": 550000,
       "kind": "expense",
       "category_id": "home",
@@ -430,7 +430,7 @@
       "occurrence": null
     },
     {
-      "id": "d3403a25-3293-41c5-bd81-a2688f5c3004",
+      "id": "d821f675-af7f-419b-adc9-7550064c52f5",
       "amount": 38667,
       "kind": "expense",
       "category_id": "bills",
@@ -444,7 +444,7 @@
       "occurrence": null
     },
     {
-      "id": "80731287-851e-4640-8e69-1598c0856ad5",
+      "id": "d6f0812b-c40f-4c78-a6b8-237ef18959c4",
       "amount": 40129,
       "kind": "expense",
       "category_id": "leisure",
@@ -458,7 +458,7 @@
       "occurrence": null
     },
     {
-      "id": "6f32b49f-e71b-479a-8fe2-4c48c2f4ae47",
+      "id": "42d14326-e397-4b92-9bbf-825a5cd4f976",
       "amount": 41591,
       "kind": "expense",
       "category_id": "subscriptions",
@@ -472,7 +472,7 @@
       "occurrence": null
     },
     {
-      "id": "5240abfa-cf92-463d-b64e-06f45761553b",
+      "id": "51a3efd1-f04a-4900-bec2-7d32536850c5",
       "amount": 43053,
       "kind": "expense",
       "category_id": "other",
@@ -486,7 +486,7 @@
       "occurrence": null
     },
     {
-      "id": "bbce8ae3-799e-41ed-a97c-c42cd09ad6c9",
+      "id": "e9ecd819-118f-4e30-b5d0-de43c4e8a727",
       "amount": 2400000,
       "kind": "income",
       "category_id": "other",
@@ -500,7 +500,7 @@
       "occurrence": null
     },
     {
-      "id": "4c8d896e-e425-435f-a200-64d806907b2a",
+      "id": "9a2a0dfc-ba55-45c3-9b78-2a7453a2004c",
       "amount": 550000,
       "kind": "expense",
       "category_id": "home",
@@ -514,7 +514,7 @@
       "occurrence": null
     },
     {
-      "id": "8ff80fde-cf2f-4466-b2f0-2734d08f6807",
+      "id": "fdbfc6af-0c72-4825-a002-f963ea93d65a",
       "amount": 24592,
       "kind": "expense",
       "category_id": "bills",
@@ -528,7 +528,7 @@
       "occurrence": null
     },
     {
-      "id": "939aca71-0c3b-4267-8225-081f30915dba",
+      "id": "e99d1c44-db85-406d-9010-80e5a047c9dd",
       "amount": 26054,
       "kind": "expense",
       "category_id": "leisure",
@@ -542,7 +542,7 @@
       "occurrence": null
     },
     {
-      "id": "9bb4803b-cc67-402b-a3a3-178f6e4996fb",
+      "id": "b3fd9d3a-cb37-4405-853f-8512675350ad",
       "amount": 27516,
       "kind": "expense",
       "category_id": "subscriptions",
@@ -556,7 +556,7 @@
       "occurrence": null
     },
     {
-      "id": "cfaf8375-098e-4b00-9479-b63e1340a1bf",
+      "id": "d6a08b1a-b791-49a6-a079-19e2fe6c1a36",
       "amount": 28978,
       "kind": "expense",
       "category_id": "other",
@@ -570,7 +570,7 @@
       "occurrence": null
     },
     {
-      "id": "c33027a5-d906-4771-98ae-7511c423c46e",
+      "id": "a3b062df-b691-4e03-af54-ca8715ed336a",
       "amount": 30440,
       "kind": "expense",
       "category_id": "food",
@@ -584,7 +584,7 @@
       "occurrence": null
     },
     {
-      "id": "6b410677-2d68-4a2d-bcbd-7582813ea5c5",
+      "id": "6f79e420-f1f0-4929-9f58-5748f430215a",
       "amount": 31902,
       "kind": "expense",
       "category_id": "transport",
@@ -598,7 +598,7 @@
       "occurrence": null
     },
     {
-      "id": "cefaa890-d7e0-4fea-b488-e71e9613f447",
+      "id": "6cfc73b5-fbfb-490d-9419-db93f0ac125b",
       "amount": 33364,
       "kind": "expense",
       "category_id": "shopping",
@@ -612,7 +612,7 @@
       "occurrence": null
     },
     {
-      "id": "758e7498-3a91-4627-a5a1-63a3e0889785",
+      "id": "2c41d25c-2634-42d5-9060-e91239daceea",
       "amount": 34826,
       "kind": "expense",
       "category_id": "health",
@@ -626,7 +626,7 @@
       "occurrence": null
     },
     {
-      "id": "a8098ca0-43f6-4397-9240-8271855c833d",
+      "id": "b523a394-d641-487d-9c09-0c639f0510d2",
       "amount": 36288,
       "kind": "expense",
       "category_id": "education",
@@ -640,7 +640,7 @@
       "occurrence": null
     },
     {
-      "id": "2919a0a2-c7b9-44c4-9255-63fe89cf7186",
+      "id": "74702a12-1623-48b6-9335-3edc67eb1fa4",
       "amount": 550000,
       "kind": "expense",
       "category_id": "home",
@@ -654,7 +654,7 @@
       "occurrence": null
     },
     {
-      "id": "79adc8d9-1e7c-4ad9-8e8b-92eb9245ed4a",
+      "id": "858018e9-de4a-489d-87c2-b9c4182f23fc",
       "amount": 39212,
       "kind": "expense",
       "category_id": "bills",
@@ -668,7 +668,7 @@
       "occurrence": null
     },
     {
-      "id": "51eb9b15-c9e4-4848-b539-deba5e7e6be3",
+      "id": "7e85f94f-01ed-47ea-97e8-2025e6a5ea3c",
       "amount": 40674,
       "kind": "expense",
       "category_id": "leisure",
@@ -682,7 +682,7 @@
       "occurrence": null
     },
     {
-      "id": "ec6bf141-c4d4-43d7-a960-66fe1cfecef3",
+      "id": "7e9cb68c-cb97-4d04-9d40-e5a82d772f8d",
       "amount": 42136,
       "kind": "expense",
       "category_id": "subscriptions",
@@ -696,7 +696,7 @@
       "occurrence": null
     },
     {
-      "id": "7b8b7004-3a72-4fbb-b320-71346d31edd7",
+      "id": "b2e2b277-e1dc-4530-a25e-768bf2333bcc",
       "amount": 2400000,
       "kind": "income",
       "category_id": "other",
@@ -710,7 +710,7 @@
       "occurrence": null
     },
     {
-      "id": "b7da1bc9-fc5a-4aee-ba41-056dd825880b",
+      "id": "18124013-567d-4a9b-bf7c-ae8597d4851a",
       "amount": 22213,
       "kind": "expense",
       "category_id": "education",
@@ -724,7 +724,7 @@
       "occurrence": null
     },
     {
-      "id": "6ad84d8e-274d-453a-8547-7ca664c1c279",
+      "id": "9a01b671-308d-430d-9adf-4b373755722d",
       "amount": 550000,
       "kind": "expense",
       "category_id": "home",
@@ -738,7 +738,7 @@
       "occurrence": null
     },
     {
-      "id": "24edcaeb-2fef-4c0f-a0be-2e667d9e595c",
+      "id": "3148010a-c7e9-42fa-a2ff-8d2569b93f07",
       "amount": 25137,
       "kind": "expense",
       "category_id": "bills",
@@ -752,7 +752,7 @@
       "occurrence": null
     },
     {
-      "id": "efd5f4e6-69e9-4b88-802d-44ea68f45a65",
+      "id": "3299ef5e-ed33-4a7e-ab28-48a5420512a5",
       "amount": 26599,
       "kind": "expense",
       "category_id": "leisure",
@@ -766,7 +766,7 @@
       "occurrence": null
     },
     {
-      "id": "860a9d87-d6c2-4090-9b48-90445c1b58a6",
+      "id": "ee770973-66ee-4eb1-a883-2cbd04f775cd",
       "amount": 28061,
       "kind": "expense",
       "category_id": "subscriptions",
@@ -780,7 +780,7 @@
       "occurrence": null
     },
     {
-      "id": "10c04a73-9596-4768-9be9-c552a64dc072",
+      "id": "5507fc1d-244f-4aec-ac2d-7c080334c40c",
       "amount": 29523,
       "kind": "expense",
       "category_id": "other",
@@ -794,7 +794,7 @@
       "occurrence": null
     },
     {
-      "id": "b5accd09-b153-472e-9628-585359eafad8",
+      "id": "13264ea2-72ef-4ae9-b159-a17a130d7e66",
       "amount": 30985,
       "kind": "expense",
       "category_id": "food",
@@ -808,7 +808,7 @@
       "occurrence": null
     },
     {
-      "id": "5bd7667c-69cf-4cfd-b78d-d0b3524c3dfd",
+      "id": "f617a380-8880-4bfb-b41b-13f61e6a91f5",
       "amount": 32447,
       "kind": "expense",
       "category_id": "transport",
@@ -822,7 +822,7 @@
       "occurrence": null
     },
     {
-      "id": "06b14135-2bf6-40f3-a932-55235445b336",
+      "id": "05153851-3bee-499e-ae37-33acb23397ff",
       "amount": 33909,
       "kind": "expense",
       "category_id": "shopping",
@@ -836,7 +836,7 @@
       "occurrence": null
     },
     {
-      "id": "2e4e77c6-70e1-4eea-bf35-7fba0ba7a7b5",
+      "id": "9dc43de3-76ae-4955-94f8-738513afa84f",
       "amount": 35371,
       "kind": "expense",
       "category_id": "health",
@@ -850,7 +850,7 @@
       "occurrence": null
     },
     {
-      "id": "743623c4-f940-4e86-b653-f3e5b4456ff6",
+      "id": "1e68edc3-5f97-4e00-a546-89946cceec05",
       "amount": 36833,
       "kind": "expense",
       "category_id": "education",
@@ -864,7 +864,7 @@
       "occurrence": null
     },
     {
-      "id": "582b3b7e-9f7c-4319-8e71-de5ca34827f8",
+      "id": "72ddda25-cab7-4135-9814-3f0daff18611",
       "amount": 550000,
       "kind": "expense",
       "category_id": "home",
@@ -878,7 +878,7 @@
       "occurrence": null
     },
     {
-      "id": "e8c788dc-85e3-4cc1-a5ee-1f0dddf7e080",
+      "id": "afb6f6cc-8cc3-4905-b78e-ce2bc209d26f",
       "amount": 39757,
       "kind": "expense",
       "category_id": "bills",
@@ -892,7 +892,7 @@
       "occurrence": null
     },
     {
-      "id": "c50a4200-1165-4e1c-b4be-ab35a70e1be1",
+      "id": "71c7b8d2-1948-4ea1-bd8e-8d74814bc7f1",
       "amount": 41219,
       "kind": "expense",
       "category_id": "leisure",
@@ -906,7 +906,7 @@
       "occurrence": null
     },
     {
-      "id": "a288252c-d40d-497e-90f2-12ab562c3404",
+      "id": "d743601d-62e8-404b-b3da-e0999a7e363c",
       "amount": 2400000,
       "kind": "income",
       "category_id": "other",
@@ -920,7 +920,7 @@
       "occurrence": null
     },
     {
-      "id": "58198aec-baa5-4c2f-8130-bd5ce9a78555",
+      "id": "0144da04-9dd9-4577-a8b1-b5807ef90536",
       "amount": 21296,
       "kind": "expense",
       "category_id": "health",
@@ -934,7 +934,7 @@
       "occurrence": null
     },
     {
-      "id": "8f6cb366-7613-4d79-ba30-d9c6521ba75c",
+      "id": "fe334203-58e9-4a04-b2eb-29ed53bd8c19",
       "amount": 22758,
       "kind": "expense",
       "category_id": "education",
@@ -948,7 +948,7 @@
       "occurrence": null
     },
     {
-      "id": "7c40f258-b3c4-4f1a-bd65-869a3048f058",
+      "id": "21f9a269-6679-457e-a0d6-d007675b64cf",
       "amount": 550000,
       "kind": "expense",
       "category_id": "home",
@@ -962,7 +962,7 @@
       "occurrence": null
     },
     {
-      "id": "8135363e-904e-4d88-ba1f-4e6eaf5b3b1b",
+      "id": "4814d25c-adc6-4c93-ab52-da06ba686d5a",
       "amount": 25682,
       "kind": "expense",
       "category_id": "bills",
@@ -976,7 +976,7 @@
       "occurrence": null
     },
     {
-      "id": "5711407c-d36b-4933-bea2-543095cf8fe9",
+      "id": "1935d0ed-2752-49aa-877c-4744dbbee0c0",
       "amount": 27144,
       "kind": "expense",
       "category_id": "leisure",
@@ -990,7 +990,7 @@
       "occurrence": null
     },
     {
-      "id": "f66a9325-cf71-432e-936b-38e4f55b83bd",
+      "id": "6a7b9a5b-1657-45fa-8876-5ed11538000b",
       "amount": 28606,
       "kind": "expense",
       "category_id": "subscriptions",
@@ -1004,7 +1004,7 @@
       "occurrence": null
     },
     {
-      "id": "25f7602d-01b1-46fd-b7fc-6a66fea1862c",
+      "id": "657f8f06-1e72-430d-bb9a-e645e9d266d6",
       "amount": 30068,
       "kind": "expense",
       "category_id": "other",
@@ -1018,7 +1018,7 @@
       "occurrence": null
     },
     {
-      "id": "423c23c2-9a9d-471b-b656-9cdb9749c759",
+      "id": "594885ea-3f68-44ec-bbe8-350ab537edbb",
       "amount": 31530,
       "kind": "expense",
       "category_id": "food",
@@ -1032,7 +1032,7 @@
       "occurrence": null
     },
     {
-      "id": "9f921f2d-b892-467b-8832-64c5660583f7",
+      "id": "15519ea5-bd28-4a2c-a358-271916781a02",
       "amount": 32992,
       "kind": "expense",
       "category_id": "transport",
@@ -1046,7 +1046,7 @@
       "occurrence": null
     },
     {
-      "id": "7c393994-60f0-411a-b7db-bdc13c241d31",
+      "id": "b3e31a86-d284-47b8-9a2b-5254f6327025",
       "amount": 34454,
       "kind": "expense",
       "category_id": "shopping",
@@ -1060,7 +1060,7 @@
       "occurrence": null
     },
     {
-      "id": "e3047b32-d1c3-41a0-acce-5478bd6d017c",
+      "id": "7ed74fe7-b82d-466a-b6ac-12845b0d23b3",
       "amount": 35916,
       "kind": "expense",
       "category_id": "health",
@@ -1074,7 +1074,7 @@
       "occurrence": null
     },
     {
-      "id": "82dd3985-4043-4718-aac1-529a4ad5bb1f",
+      "id": "675b711d-bad9-4e5e-9478-d832fcfd3b33",
       "amount": 37378,
       "kind": "expense",
       "category_id": "education",
@@ -1088,7 +1088,7 @@
       "occurrence": null
     },
     {
-      "id": "c74dd910-8887-43b7-ab36-32cf3a296c8e",
+      "id": "15b7dc65-55ea-48a0-903d-83d5e7ae645f",
       "amount": 550000,
       "kind": "expense",
       "category_id": "home",
@@ -1102,7 +1102,7 @@
       "occurrence": null
     },
     {
-      "id": "0ee6ca21-e5d8-4f4c-b3c4-c52830262833",
+      "id": "85dc0c5f-d500-419e-b708-8d913cc84568",
       "amount": 40302,
       "kind": "expense",
       "category_id": "bills",
@@ -1116,7 +1116,7 @@
       "occurrence": null
     },
     {
-      "id": "8c3e4e8b-1e18-4ddb-b67a-f2cec029ebc4",
+      "id": "d9366230-4f02-4fb2-b2db-7c61cd5d750b",
       "amount": 2400000,
       "kind": "income",
       "category_id": "other",
@@ -1130,7 +1130,7 @@
       "occurrence": null
     },
     {
-      "id": "073b9883-0c5f-4f18-b712-d272df4d55db",
+      "id": "4e992faf-b943-4d0c-acf2-075c3578eece",
       "amount": 20379,
       "kind": "expense",
       "category_id": "shopping",
@@ -1144,7 +1144,7 @@
       "occurrence": null
     },
     {
-      "id": "582b8d9f-2f13-49ab-9bcb-a1ed08e9e2a7",
+      "id": "45ee1820-d476-4459-b042-8d3d0bcd6034",
       "amount": 21841,
       "kind": "expense",
       "category_id": "health",
@@ -1158,7 +1158,7 @@
       "occurrence": null
     },
     {
-      "id": "da01c41a-a702-4d04-ba58-8a6b425e12bd",
+      "id": "9da190ea-1c02-40c3-aadc-96ad723a3f15",
       "amount": 23303,
       "kind": "expense",
       "category_id": "education",
@@ -1172,7 +1172,7 @@
       "occurrence": null
     },
     {
-      "id": "39fa69d2-f3a9-477e-80bd-d994b7f5cd03",
+      "id": "e3bc59b6-a396-4728-a5c4-b664c402925a",
       "amount": 550000,
       "kind": "expense",
       "category_id": "home",
@@ -1186,7 +1186,7 @@
       "occurrence": null
     },
     {
-      "id": "b9501e8f-886b-4134-bb50-6f37f50c5bfb",
+      "id": "10862bb2-50e8-477e-9e15-f961fff6ca5c",
       "amount": 26227,
       "kind": "expense",
       "category_id": "bills",
@@ -1200,7 +1200,7 @@
       "occurrence": null
     },
     {
-      "id": "f058818f-c8b8-45e8-a194-4254a4f9ee27",
+      "id": "c3db29c5-2914-45b1-8974-129f0d6e0a7e",
       "amount": 27689,
       "kind": "expense",
       "category_id": "leisure",
@@ -1214,7 +1214,7 @@
       "occurrence": null
     },
     {
-      "id": "7288389e-8f60-43c0-af63-37164e4a7c79",
+      "id": "2657a404-6538-46f3-a74f-10185e480032",
       "amount": 29151,
       "kind": "expense",
       "category_id": "subscriptions",
@@ -1228,7 +1228,7 @@
       "occurrence": null
     },
     {
-      "id": "967f035a-aa9c-43fd-9389-eb327d15b3e5",
+      "id": "9451b355-234e-4a34-92f6-a1b2becba5a8",
       "amount": 30613,
       "kind": "expense",
       "category_id": "other",
@@ -1242,7 +1242,7 @@
       "occurrence": null
     },
     {
-      "id": "2f1255d7-73f9-4afe-9bcd-552eb48b46c1",
+      "id": "30fb0628-267c-4392-b558-e377b8fa04c7",
       "amount": 32075,
       "kind": "expense",
       "category_id": "food",
@@ -1256,7 +1256,7 @@
       "occurrence": null
     },
     {
-      "id": "593edeff-3e6d-451b-85bc-7fe75f44fa24",
+      "id": "9c7f56d4-50a0-4de8-a3f7-10ae0a74845b",
       "amount": 33537,
       "kind": "expense",
       "category_id": "transport",
@@ -1270,7 +1270,7 @@
       "occurrence": null
     },
     {
-      "id": "ff7915c0-3c34-48b4-9eba-d284fb2acc84",
+      "id": "95ffc612-22da-487c-b9fa-0a169fc63a7f",
       "amount": 34999,
       "kind": "expense",
       "category_id": "shopping",
@@ -1284,7 +1284,7 @@
       "occurrence": null
     },
     {
-      "id": "addbce20-b9a6-4b75-a4a7-f35d3d220a48",
+      "id": "c3e2e78a-3ec0-4e15-8587-a31f9be9f848",
       "amount": 36461,
       "kind": "expense",
       "category_id": "health",
@@ -1298,7 +1298,7 @@
       "occurrence": null
     },
     {
-      "id": "8684ba90-d62e-4165-be98-0536fec6f7be",
+      "id": "331f92ed-6d67-405a-adb9-c2c2ed49bf89",
       "amount": 37923,
       "kind": "expense",
       "category_id": "education",
@@ -1312,7 +1312,7 @@
       "occurrence": null
     },
     {
-      "id": "ace87285-30c3-49a3-b95b-ea2b005b97c4",
+      "id": "66248cf5-42f4-43f9-ac4e-6dc9b915404d",
       "amount": 550000,
       "kind": "expense",
       "category_id": "home",
@@ -1326,7 +1326,7 @@
       "occurrence": null
     },
     {
-      "id": "dc78f237-3edc-44f2-8ea7-fdb53fa41a4f",
+      "id": "7643c087-289f-4f74-a33a-6b5b7e4534fd",
       "amount": 2400000,
       "kind": "income",
       "category_id": "other",
@@ -1340,7 +1340,7 @@
       "occurrence": null
     },
     {
-      "id": "c7d25855-e700-4ffe-92bc-6cee857c44f5",
+      "id": "02e56443-90a5-4d77-9018-3bd3f30000c9",
       "amount": 19462,
       "kind": "expense",
       "category_id": "transport",
@@ -1354,7 +1354,7 @@
       "occurrence": null
     },
     {
-      "id": "76759033-f0ee-4060-a85a-62a33d21269f",
+      "id": "02bab30c-cb05-4d91-a1db-33aa529cb40e",
       "amount": 20924,
       "kind": "expense",
       "category_id": "shopping",
@@ -1368,7 +1368,7 @@
       "occurrence": null
     },
     {
-      "id": "233a493c-e2bf-4e56-93fe-c69e0729a321",
+      "id": "0e04430b-8387-4b71-9251-fbd9e6c32181",
       "amount": 22386,
       "kind": "expense",
       "category_id": "health",
@@ -1382,7 +1382,7 @@
       "occurrence": null
     },
     {
-      "id": "746b59ea-ddbd-4f09-90ce-648b8c37016f",
+      "id": "fb4d94cc-084d-4658-9b32-e3b44a7fa9c5",
       "amount": 23848,
       "kind": "expense",
       "category_id": "education",
@@ -1396,7 +1396,7 @@
       "occurrence": null
     },
     {
-      "id": "d5ca3c42-b181-4573-b0f0-7c0a1e3bc66a",
+      "id": "7331e18d-abeb-4184-8eda-6c8ea1ea5933",
       "amount": 550000,
       "kind": "expense",
       "category_id": "home",
@@ -1410,7 +1410,7 @@
       "occurrence": null
     },
     {
-      "id": "d724bc6c-fa17-4b03-b511-65e279e09de9",
+      "id": "c75f7e86-91d3-43df-b0ed-d0992788f671",
       "amount": 26772,
       "kind": "expense",
       "category_id": "bills",
@@ -1424,7 +1424,7 @@
       "occurrence": null
     },
     {
-      "id": "e0b1f394-2d39-4120-a1ae-4e39910e6a6a",
+      "id": "8dd18408-5821-4b94-a85a-174d748de17a",
       "amount": 28234,
       "kind": "expense",
       "category_id": "leisure",
@@ -1438,7 +1438,7 @@
       "occurrence": null
     },
     {
-      "id": "9f881916-f60c-4fe2-8d78-e42aab5ec059",
+      "id": "319657d5-a1a1-4c73-b461-7c540d0ca879",
       "amount": 29696,
       "kind": "expense",
       "category_id": "subscriptions",
@@ -1452,7 +1452,7 @@
       "occurrence": null
     },
     {
-      "id": "ec37021c-2ec6-4071-8331-2ee498becc5c",
+      "id": "977518e2-4e43-4b5d-83b9-b2dc6f792966",
       "amount": 31158,
       "kind": "expense",
       "category_id": "other",
@@ -1466,7 +1466,7 @@
       "occurrence": null
     },
     {
-      "id": "51dae46e-53e1-4028-b53a-87b9d9e4e7a3",
+      "id": "cb83b6f6-ef28-4f57-9516-dabd97a08120",
       "amount": 32620,
       "kind": "expense",
       "category_id": "food",
@@ -1480,7 +1480,7 @@
       "occurrence": null
     },
     {
-      "id": "c493ccef-9422-4e29-85da-e1ce9c11658a",
+      "id": "a0c217b9-4ea1-4d83-90c9-c22e9278106f",
       "amount": 34082,
       "kind": "expense",
       "category_id": "transport",
@@ -1492,32 +1492,46 @@
       "recurring": 0,
       "planned": 0,
       "occurrence": null
+    },
+    {
+      "id": "dd1c042d-6329-40c1-b539-b3474b4f53c4",
+      "amount": 35544,
+      "kind": "expense",
+      "category_id": "shopping",
+      "date": "2026-11-24T10:00:00.000",
+      "description": "Shopping · démonstration",
+      "payment": "Carte",
+      "merchant": "",
+      "receipt": null,
+      "recurring": 0,
+      "planned": 0,
+      "occurrence": null
     }
   ],
   "budgets": [
     {
-      "id": "3c328edb-e2e5-4a9f-b0fd-84cb8b699040",
+      "id": "fe46c40c-73e5-446a-a103-8232a737dbc1",
       "category_id": "food",
       "month": "2026-11",
       "limit_amount": 350000,
       "threshold": 70
     },
     {
-      "id": "d0151907-3c44-4623-aa50-ab91f046a685",
+      "id": "316eba21-ae7a-4b4c-9fbe-39b176b54d88",
       "category_id": "transport",
       "month": "2026-11",
       "limit_amount": 150000,
       "threshold": 70
     },
     {
-      "id": "27ae710e-71ff-4f91-acf0-78c82b72dff1",
+      "id": "d6b36844-9b10-4795-b17c-df5378aede37",
       "category_id": "shopping",
       "month": "2026-11",
       "limit_amount": 200000,
       "threshold": 70
     },
     {
-      "id": "dba58181-1868-42ca-a0c6-bb3e694d4b30",
+      "id": "b97ee150-4dc5-47be-8c8d-7909801e8a0d",
       "category_id": "home",
       "month": "2026-11",
       "limit_amount": 600000,
@@ -1526,7 +1540,7 @@
   ],
   "savings_goals": [
     {
-      "id": "343b3869-35d6-4715-9c1f-ad8f5ed784e4",
+      "id": "15eab627-eb0a-401e-b2ad-35ff26b0b998",
       "name": "Mon prochain ordinateur",
       "target": 2500000,
       "date": "2027-07-01T00:00:00.000"
@@ -1534,15 +1548,15 @@
   ],
   "savings_contributions": [
     {
-      "id": "a1207614-d2c0-405d-93c8-abd7ea22604c",
-      "goal_id": "343b3869-35d6-4715-9c1f-ad8f5ed784e4",
+      "id": "98e66946-31ca-445e-9583-b50722cb80da",
+      "goal_id": "15eab627-eb0a-401e-b2ad-35ff26b0b998",
       "amount": 950000,
-      "date": "2026-11-23T22:39:46.250797"
+      "date": "2026-11-24T10:52:07.157643"
     }
   ],
   "recurring_transactions": [
     {
-      "id": "8c57caae-3a8e-42eb-8f68-bef593d77078",
+      "id": "b9878254-e338-4c56-a93f-178c6e9b3d80",
       "name": "Internet maison",
       "category_id": "subscriptions",
       "amount": 45000,
