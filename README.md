@@ -102,7 +102,7 @@ Tous les montants persistés sont des **entiers en millièmes de la devise du re
 dart format --output=none --set-exit-if-changed lib test integration_test tool
 flutter analyze
 flutter test --coverage
-flutter test integration_test/app_test.dart
+flutter test integration_test/app_test.dart --no-uninstall
 ```
 
 Pour régénérer les captures des widgets :
@@ -112,6 +112,8 @@ flutter test test/widget_test.dart --dart-define=CAPTURE_SCREENSHOTS=true
 ```
 
 Le [rapport de validation](docs/VALIDATION.md) distingue les résultats réellement exécutés, les tentatives de compilation et les vérifications natives restantes. **Aucun build iOS n’est déclaré validé sous Windows.**
+
+Sur Android, utiliser de préférence `.\tool\moneymind.ps1 integration`. Le lanceur prépare **MoneyMind Test**, avec un identifiant distinct (`tn.moneymind.moneymind.integration`), avant de lancer Flutter et impose `--no-uninstall`. Cette préparation évite que Flutter réutilise l’identité d’un ancien APK pour son nettoyage. Le test utilise une base temporaire. Sur un téléphone Xiaomi/MIUI, garder l’écran déverrouillé et confirmer l’installation USB. Le [guide d’installation](docs/INSTALLATION.md#installation-refusée-sur-xiaomi--miui) explique les refus `INSTALL_FAILED_USER_RESTRICTED`.
 
 Sous Windows, arrêtez `flutter run` avec **Ctrl+C** ou le débogage VS Code avec **Maj+F5** avant les tests. Le lanceur suivant évite le chevauchement des commandes lancées avec lui et détecte les compilations MoneyMind déjà actives :
 

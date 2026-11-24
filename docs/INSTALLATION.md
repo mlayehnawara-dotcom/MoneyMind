@@ -81,6 +81,28 @@ Si Flutter propose plusieurs appareils, sélectionner le téléphone Android. Po
 
 Le minimum Android du projet est API 24. Le capteur biométrique est facultatif ; un PIN local reste utilisable. La permission de notifications est demandée uniquement lorsque l’utilisateur active cette option dans le profil. La caméra et la bibliothèque photo sont utilisées via les sélecteurs système.
 
+### Installation refusée sur Xiaomi / MIUI
+
+`INSTALL_FAILED_USER_RESTRICTED: Install canceled by user` signifie que l’appareil a refusé l’installation. Un APK peut être compilé correctement alors que le test n’a pas encore démarré. Sur le Xiaomi MIUI 14 contrôlé ici, le téléphone était verrouillé lors du diagnostic.
+
+1. Déverrouiller le téléphone et garder l’écran allumé pendant la compilation et l’installation.
+2. Valider **Installer** ou **Autoriser** lorsque la confirmation d’installation USB de **MoneyMind Test** apparaît.
+3. Si le refus persiste, vérifier **Installer via USB** dans **Paramètres → Paramètres supplémentaires → Options développeur**. Les intitulés peuvent varier selon la version de MIUI. Voir les instructions de connexion Xiaomi du [support ASUS](https://www.asus.com/fi/support/faq/1050468/) et la gestion des autorisations USB du [support Xiaomi](https://www.mi.com/global/support/faq/details/KA-503738/).
+
+Lancer ensuite, avec l’identifiant réel du téléphone donné par `flutter devices` :
+
+```powershell
+.\tool\moneymind.ps1 integration -StopRunning
+```
+
+Si plusieurs appareils Android sont connectés, ajouter `-Device` et l’identifiant du téléphone. L’application Android de test utilise **`tn.moneymind.moneymind.integration`**, nommée **MoneyMind Test**. L’application normale utilise **`tn.moneymind.moneymind`**. Le lanceur prépare l’APK de test avant de démarrer Flutter et passe systématiquement **`--no-uninstall`** pour désactiver la désinstallation automatique après le test.
+
+L’identifiant séparé est appliqué par la détection de la cible `integration_test`/du listener Flutter dans Gradle ; le lanceur le demande aussi explicitement. **L’identifiant Gradle seul ne protège pas d’un ancien APK mis en cache par Flutter.** Avec Flutter 3.47, l’outil peut conserver l’identité de cet APK avant de compiler le test et l’utiliser à la fin pour désinstaller l’application. Ne pas utiliser la commande d’intégration brute sans `--no-uninstall`. Préférer le lanceur, qui prépare aussi le bon APK initial.
+
+L’APK généré dans le dossier de build correspond à la dernière commande exécutée : après un test, utiliser `flutter run` ou reconstruire `lib/main.dart` pour obtenir l’application normale. Le lanceur conserve volontairement MoneyMind Test installé après le test ; il ne désinstalle aucune application dans son nettoyage.
+
+Une erreur `DELETE_FAILED_INTERNAL_ERROR` après une installation refusée peut concerner le nettoyage du test. Ne pas désinstaller l’application normale MoneyMind pour contourner un refus d’installation USB. Aucun réglage de sécurité du téléphone n’est modifié automatiquement par le lanceur.
+
 ## VS Code
 
 ```powershell
@@ -98,7 +120,7 @@ flutter pub get
 dart format --output=none --set-exit-if-changed lib test integration_test tool
 flutter analyze
 flutter test --coverage
-flutter test integration_test/app_test.dart -d emulator-5554
+flutter test integration_test/app_test.dart --no-uninstall -d emulator-5554
 flutter build apk --debug
 ```
 

@@ -71,11 +71,25 @@ Un test Flutter a été volontairement démarré avec `--start-paused`. `status`
 
 `check -StopRunning` a ensuite fermé cette session, produit une analyse sans problème et exécuté **54 tests avec succès**. Une nouvelle commande `flutter run` était active lors de la demande suivante : `screenshots -StopRunning` l’a fermée et les **8 tests de widgets ont réussi**, avec régénération des captures. Le daemon Gradle déjà présent a été conservé. Les messages attendus sont écrits en une ligne et le lanceur termine avec le code 1 lorsqu’il refuse une opération.
 
+### Incident d’installation MIUI et protection de l’application normale
+
+Sur le Xiaomi M2010J19SG, Android 12 / MIUI 14, l’APK a été compilé mais l’installation du test a été refusée (`INSTALL_FAILED_USER_RESTRICTED`). Le téléphone était initialement verrouillé. Une relance après déverrouillage a affiché l’activité de confirmation MIUI puis a encore été refusée.
+
+Une première modification d’identifiant Gradle seule n’a pas suffi à protéger l’application normale : dans Flutter 3.47.8, `IntegrationTestTestDevice` conserve l’objet application lu depuis l’APK en cache **avant** la reconstruction. Son nettoyage peut donc désinstaller cet ancien identifiant, avec `uninstall=true` par défaut, même après un échec d’installation du nouvel APK. L’application normale a été constatée absente après cette tentative. **Ses anciennes données locales n’ont pas été restaurées ; leur récupération ne peut pas être annoncée sans export antérieur.**
+
+L’APK normal ARM64 conservé a ensuite été réinstallé directement avec l’accord et la confirmation du propriétaire : ADB a annoncé `Success`, le paquet normal est revenu, son activité était au premier plan et le rendu graphique a produit des images. La réinstallation de l’application ne prouve pas la récupération de ses données précédentes.
+
+Le lanceur corrigé prépare maintenant l’APK **MoneyMind Test** (`tn.moneymind.moneymind.integration`) **avant** d’appeler Flutter test et ajoute toujours **`--no-uninstall`**. L’application normale conserve l’identifiant `tn.moneymind.moneymind`. Les deux APK ont été compilés et leur identifiant, libellé et activité vérifiés avec `aapt dump badging`. Aucun réglage de sécurité MIUI n’a été changé automatiquement.
+
+La vérification de protection a utilisé l’émulateur et un fichier témoin placé dans le répertoire privé de l’application normale. Une première exécution a été interrompue par la déconnexion de l’émulateur ; après redémarrage, le paquet normal et son témoin étaient encore présents. La relance avec l’APK de test déjà préparé et `--no-uninstall` a ensuite produit **1 test d’intégration réussi en 7 s**, après un build de 56,6 s. Le paquet normal, son fichier témoin inchangé et le paquet de test ont tous été retrouvés à la fin.
+
+Cette vérification confirme la séparation et la conservation des données sur l’émulateur. Le test d’intégration complet sur le téléphone physique n’est pas déclaré réussi : son installation a été refusée. Utiliser le lanceur ou une commande explicitement munie de `--no-uninstall` pour les prochains essais.
+
 Une copie GitHub propre, sans fichiers modifiés ou non suivis, avait été clonée par erreur dans `MoneyMind/MoneyMind`. Elle a été préservée hors du projet dans `C:\Users\LENOVO\Desktop\MoneyMind-copie-github-20261124` pour éviter deux projets imbriqués. Aucune source de cette copie n’a été supprimée.
 
 ## Validation native restante
 
-- Tester sur un téléphone physique, notamment une cible ARM64 ; l’APK x86-64 validé ici concerne l’émulateur.
+- Achever l’intégration sur le Xiaomi après confirmation de l’installation USB de MoneyMind Test ; l’APK normal ARM64 a été compilé et réinstallé, mais le test physique n’a pas démarré.
 - Vérifier caméra, sélection photo, ticket latin lisible, erreur de ticket flou et correction des champs.
 - Vérifier le coffre système, la pause après erreurs, le retour après arrière-plan et le capteur biométrique réel.
 - Vérifier accord/refus de permission de notifications, livraison d’un rappel, redémarrage Android, suppression/modification d’une échéance et désactivation globale.

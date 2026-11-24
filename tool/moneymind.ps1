@@ -57,13 +57,17 @@ function Stop-MoneyFlutterSession {
     foreach ($taskSession in $Sessions) {
         # Take a fresh snapshot and check identity to avoid stopping a recycled PID.
         $taskProcesses = @(Get-CimInstance Win32_Process)
+        $taskProcessById = @{}
+        foreach ($taskProcess in $taskProcesses) { $taskProcessById[[int]$taskProcess.ProcessId] = $taskProcess }
         $taskOwner = $taskProcesses | Where-Object { $_.ProcessId -eq $taskSession.Id } | Select-Object -First 1
         if ($null -eq $taskOwner -or $taskOwner.CreationDate -ne $taskSession.Created -or $taskOwner.CommandLine -ne $taskSession.Command) { continue }
         $taskIds = @([int]$taskOwner.ProcessId)
         $taskChildren = @()
         do {
             $taskNew = @($taskProcesses | Where-Object {
+                $taskParentProcess = $taskProcessById[[int]$_.ParentProcessId]
                 $_.ParentProcessId -in $taskIds -and $_.ProcessId -notin $taskIds -and
+                $null -ne $taskParentProcess -and $_.CreationDate -ge $taskParentProcess.CreationDate -and
                 $_.CommandLine -notmatch 'GradleDaemon|KotlinCompileDaemon'
             } | Select-Object -ExpandProperty ProcessId)
             $taskChildren = $taskNew + $taskChildren
@@ -184,7 +188,20 @@ try {
                 throw 'Demarrez un emulateur Android ou branchez votre telephone. Avec plusieurs appareils, precisez -Device suivi de son identifiant affiche par flutter devices.'
             }
             if ($Action -eq 'integration') {
-                Invoke-MoneyFlutter -FlutterArguments @('test', 'integration_test/app_test.dart', '-d', $taskAndroid[0].id)
+                $taskPreviousIntegration = $env:ORG_GRADLE_PROJECT_moneyMindIntegration
+                try {
+                    $env:ORG_GRADLE_PROJECT_moneyMindIntegration = 'true'
+                    Write-Host 'Application de test separee : MoneyMind Test (tn.moneymind.moneymind.integration).'
+                    if (-not $taskAndroid[0].emulator) {
+                        Write-Host 'Gardez le telephone deverrouille et confirmez Installer/Autoriser sur son ecran.'
+                    }
+                    # Flutter 3.47 captures a cached APK identity before building
+                    # the test listener. Never let its cleanup uninstall that app.
+                    Invoke-MoneyFlutter -FlutterArguments @('build', 'apk', '--debug', '--target', 'integration_test/app_test.dart', '--target-platform', $taskAndroid[0].targetPlatform)
+                    Invoke-MoneyFlutter -FlutterArguments @('test', 'integration_test/app_test.dart', '--no-uninstall', '-d', $taskAndroid[0].id)
+                } finally {
+                    $env:ORG_GRADLE_PROJECT_moneyMindIntegration = $taskPreviousIntegration
+                }
             } else {
                 Invoke-MoneyFlutter -FlutterArguments @('run', '-d', $taskAndroid[0].id)
             }

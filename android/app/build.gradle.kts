@@ -4,6 +4,14 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Flutter generates a temporary listener when running integration_test. Keep
+// that APK separate from the user's installed application and private data.
+val flutterTarget = providers.gradleProperty("target").orNull.orEmpty().replace('\\', '/')
+val integrationBuild = providers.gradleProperty("moneyMindIntegration").orNull == "true" ||
+    flutterTarget.contains("flutter_test_listener") ||
+    flutterTarget.startsWith("integration_test/") ||
+    flutterTarget.contains("/integration_test/")
+
 android {
     namespace = "tn.moneymind.moneymind"
     compileSdk = flutter.compileSdkVersion
@@ -16,8 +24,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "tn.moneymind.moneymind"
+        applicationId = if (integrationBuild) "tn.moneymind.moneymind.integration" else "tn.moneymind.moneymind"
+        manifestPlaceholders["appLabel"] = if (integrationBuild) "MoneyMind Test" else "MoneyMind"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = 24
